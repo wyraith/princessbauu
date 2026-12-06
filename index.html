@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>index</title>
+<title>Something Special For You</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&family=Caveat:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fff0f6;--ink:#4a2142;--mut:#9a6b8a;--gold:#d98a7e;--pink:#ff6fa5;--pur:#b57bff;--glass:rgba(255,255,255,.6);--bd:rgba(214,120,170,.3);
@@ -111,6 +111,13 @@ nav a:hover,nav a.act{color:var(--gold)}
 #tpop{position:fixed;inset:0;z-index:97;background:rgba(74,33,66,.55);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px}
 #tpop.on{display:flex}
 @media(max-width:700px){.aurora{animation:none}#grid{grid-template-columns:repeat(2,1fr);gap:36px 16px;padding:16px 6px}#grid .tile{padding:7px 7px 0}#grid .tile .cap{font-size:1.1rem;padding:8px 2px 10px}.stk{font-size:24px}#grid .tile::before{width:56px;margin-left:-28px}}
+.vid{position:relative;width:min(340px,100%);margin:1.8rem 0 .6rem;background:#fff;padding:10px 10px 12px;border-radius:8px;box-shadow:0 14px 34px rgba(120,40,90,.28);transform:rotate(-2deg)}
+.vid::before{content:'';position:absolute;top:-12px;left:50%;width:72px;height:22px;margin-left:-36px;background:rgba(255,170,205,.75);transform:rotate(3deg);box-shadow:0 2px 4px rgba(0,0,0,.12);z-index:2;clip-path:polygon(0 0,100% 0,96% 25%,100% 50%,96% 75%,100% 100%,0 100%,4% 75%,0 50%,4% 25%)}
+.vid video{display:none;width:100%;max-height:68vh;background:#000;border-radius:4px}
+.vid.ok video{display:block}
+.vph{min-height:280px;display:grid;place-items:center;background:linear-gradient(135deg,#b57bff,#ff9bd0);color:#fff;font:italic 1.3rem var(--serif);padding:20px;border-radius:4px}
+.vid.ok .vph{display:none}
+.vcap{font:500 1.4rem 'Caveat','Segoe Script',cursive;color:#7a3a62;padding-top:8px}
 /* countdown */
 .cd{display:flex;gap:clamp(8px,2.5vw,22px);margin-top:2rem;flex-wrap:wrap;justify-content:center}
 .cd div{background:var(--glass);border:1px solid var(--bd);backdrop-filter:blur(14px);border-radius:20px;padding:20px 8px;width:clamp(68px,20vw,130px)}
@@ -189,7 +196,7 @@ nav a:hover,nav a.act{color:var(--gold)}
 </div>
 
 <nav>
-  <a href="#hero">Awal</a><a class="lka" href="#calendar">Kalender</a><a class="lka" href="#message">Pesan</a><a class="lka" href="#gallery">Foto</a><a class="lka" href="#surprise">Kejutan</a><a class="lka" href="#cake">Kue</a>
+  <a href="#hero">Awal</a><a class="lka" href="#calendar">Kalender</a><a class="lka" href="#message">Pesan</a><a class="lka" href="#gallery">Foto</a><a class="lka" href="#dance">Joget</a><a class="lka" href="#surprise">Kejutan</a><a class="lka" href="#cake">Kue</a>
 </nav>
 
 <main>
@@ -223,6 +230,19 @@ nav a:hover,nav a.act{color:var(--gold)}
   <div class="grid" id="grid"></div>
   <button class="btn ghost" id="addPhoto">+ Tambah Foto</button>
   <input type="file" id="file" accept="image/*" hidden>
+</section>
+
+<section id="dance" class="lockable">
+  <div class="eyebrow rv">Bukti otentik</div>
+  <h2 class="rv" style="--d:.1s">Dancing Queen</h2>
+  <p class="rv" style="--d:.2s;color:var(--mut);max-width:380px;margin:.2rem 0 0">Rekaman langka Dadaaa lagi joget. Dilarang malu, dilarang minta dihapus 😝</p>
+  <div class="vid rv" id="vid" style="--d:.3s">
+    <video id="vp" playsinline preload="metadata" controls></video>
+    <div class="vph">Videonya belum dipasang</div>
+    <div class="vcap">Dadaaa lagi on fire</div>
+  </div>
+  <button class="btn ghost" id="pickVid" type="button">Pilih Video</button>
+  <input type="file" id="vfile" accept="video/*" hidden>
 </section>
 
 <section id="surprise" class="lockable">
@@ -276,6 +296,7 @@ nav a:hover,nav a.act{color:var(--gold)}
 const CONFIG={
   name:"Dadaaa",                 // nama yang berulang tahun
   birthday:{month:5,day:25,year:2027},   // year = tahun ulang tahun yang dituju. Terbuka tepat jam 00:00 tanggal itu (sesuai jam di HP/komputer yang membuka)
+  video:"video/joget.mp4",                   // VIDEO JOGET: isi dengan alamat video, misalnya "video/joget.mp4" (taruh di folder "video" di sebelah file ini). Atau kirim videonya ke Claude untuk ditanam langsung.
   tz:"+07:00",                   // zona waktu pembukaan: +07:00 = WIB, +08:00 = WITA, +09:00 = WIT
   testSeconds:0,                // MODE UJI COBA: hitung mundur 60 detik sejak halaman dibuka. Isi 0 untuk kembali ke tanggal asli (25 Mei)
   lockUntilBirthday:true,        // true = bagian bawah terkunci sampai hitung mundur habis. Untuk tes, ubah ke false atau buka link dengan #preview    // bulan & tanggal ulang tahun
@@ -287,9 +308,9 @@ const CONFIG={
   special:"Selamat ulang tahun, Dadaaa! Kejutannya udah siap, silakan dibuka 🎉",
   photos:[ // CARA GANTI FOTO: simpan file ini, buat folder bernama "foto" di sebelahnya, lalu taruh gambar bernama 1, 2, 3 ... (format .jpg / .jpeg / .png / .webp otomatis terdeteksi). Mau tambah foto? salin satu baris, ganti nomornya. Ganti tulisan di cap untuk caption.
     {src:"foto/1",cap:"Senyum andalan",em:"🌸",g:"linear-gradient(135deg,#6a3fd0,#ff7ab8)"},
-    {src:"foto/4",cap:"Pas lagi ketawa",em:"✨",g:"linear-gradient(135deg,#1b2a6b,#8b5cf6)"},
+    {src:"foto/2",cap:"Pas lagi ketawa",em:"✨",g:"linear-gradient(135deg,#1b2a6b,#8b5cf6)"},
     {src:"foto/3",cap:"Gaya paling pede",em:"🌙",g:"linear-gradient(135deg,#c0488f,#e8c987)"},
-    {src:"foto/2",cap:"Candid terbaik",em:"🎈",g:"linear-gradient(135deg,#0f1b4d,#ff7ab8)"},
+    {src:"foto/4",cap:"Candid terbaik",em:"🎈",g:"linear-gradient(135deg,#0f1b4d,#ff7ab8)"},
     {src:"foto/5",cap:"Pas lagi ngambek 😝",em:"💫",g:"linear-gradient(135deg,#8b5cf6,#e8c987)"},
     {src:"foto/6",cap:"Selalu cantik, no debat 🤫",em:"🌷",g:"linear-gradient(135deg,#3b1d7a,#ff9bd0)"}
   ]
@@ -316,7 +337,7 @@ function loop(){
   for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.vx*=p.f;p.l--;p.rot+=p.vr;
     if(p.l<=0||p.y>H+30){parts.splice(i,1);continue}
     fx.globalAlpha=Math.min(1,p.l/30);fx.fillStyle=p.c;
-    if(p.t){fx.save();fx.translate(p.x,p.y);fx.rotate(p.rot);fx.fillRect(-p.s,-p.s/2,p.s*2,p.s);fx.restore()}
+    if(p.t===1){fx.save();fx.translate(p.x,p.y);fx.rotate(p.rot);fx.fillRect(-p.s,-p.s/2,p.s*2,p.s);fx.restore()}else if(p.t>1){fx.save();fx.translate(p.x,p.y);fx.rotate(p.rot);shape(p);fx.restore()}
     else{fx.beginPath();fx.arc(p.x,p.y,p.s,0,6.283);fx.fill()}}
   fx.globalAlpha=1;
   if(vis)requestAnimationFrame(loop)
@@ -328,6 +349,20 @@ function boom(x,y,c){for(let i=0;i<70;i++){const a=Math.random()*6.283,v=Math.ra
 function confetti(){for(let i=0;i<150;i++){const a=-Math.PI/2+(Math.random()-.5)*1.6,v=Math.random()*14+6,o=i%2?0:W;
   parts.push({x:W/2+(Math.random()-.5)*W*.3,y:H*.7,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:.25,f:.985,l:140+Math.random()*60,s:Math.random()*4+3,c:pick(COL),t:1,rot:Math.random()*6,vr:(Math.random()-.5)*.4})}}
 function fireworks(n=6){for(let i=0;i<n;i++)setTimeout(()=>{rockets.push({x:W*(.15+Math.random()*.7),y:H,v:12+Math.random()*4,ty:H*(.15+Math.random()*.3),c:pick(COL)})},i*350)}
+function emit(o){parts.push(Object.assign({x:0,y:0,vx:0,vy:0,g:0,f:1,l:120,s:6,c:'#fff',t:0,rot:0,vr:0},o))}
+function shape(p){const s=p.s;fx.beginPath();
+ if(p.t===2){fx.moveTo(0,s*.9);fx.bezierCurveTo(-s*1.3,s*.1,-s*.8,-s*.9,0,-s*.3);fx.bezierCurveTo(s*.8,-s*.9,s*1.3,s*.1,0,s*.9)}
+ else if(p.t===3){for(let i=0;i<10;i++){const r=i%2?s*.45:s,a=i*Math.PI/5-Math.PI/2;fx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}fx.closePath()}
+ else if(p.t===4){fx.ellipse(0,0,s*.8,s,0,0,6.283);fx.moveTo(0,s);fx.lineTo(-s*.25,s*1.35);fx.lineTo(s*.25,s*1.35);fx.closePath()}
+ else if(p.t===6){fx.rect(-s*.25,-s*2.5,s*.5,s*5)}
+ else{fx.ellipse(0,0,s,s*.5,0,0,6.283)}
+ fx.fill()}
+function starburst(){const x=W/2,y=H/2;for(let i=0;i<90;i++){const a=Math.random()*6.283,v=Math.random()*10+3;emit({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:.04,f:.97,l:70+Math.random()*40,s:Math.random()*8+5,c:pick(['#ffd27a','#ffe9a8','#ff9bd0','#fff']),t:3,rot:Math.random()*6,vr:(Math.random()-.5)*.3})}}
+function balloons(){for(let i=0;i<22;i++)setTimeout(()=>emit({x:Math.random()*W,y:H+10,vx:(Math.random()-.5)*1.2,vy:-(Math.random()*2.5+2),l:320,s:Math.random()*10+16,c:pick(COL),t:4,rot:(Math.random()-.5)*.4}),i*90)}
+function heartRain(n=60){for(let i=0;i<n;i++)setTimeout(()=>emit({x:Math.random()*W,y:-20,vx:(Math.random()-.5)*1.5,vy:Math.random()*2+1.5,g:.01,l:400,s:Math.random()*8+7,c:pick(['#ff6fa5','#ff8fb8','#ff9bd0','#c58bff']),t:2,rot:(Math.random()-.5)*.6,vr:(Math.random()-.5)*.04}),i*50)}
+function glitter(){for(let i=0;i<120;i++)setTimeout(()=>emit({x:Math.random()*W,y:-10,vx:(Math.random()-.5),vy:Math.random()*3+1,g:.02,l:300,s:Math.random()*2.5+1,c:pick(['#ffd27a','#ffe9a8','#fff4d0'])}),i*18)}
+function petals(n=40){for(let i=0;i<n;i++)setTimeout(()=>emit({x:Math.random()*W,y:-20,vx:(Math.random()-.5)*2,vy:Math.random()*1.5+1,g:.005,f:.998,l:420,s:Math.random()*5+6,c:pick(['#ffb3d1','#ffc9de','#ffd9e8','#ff9bd0']),t:5,rot:Math.random()*6,vr:(Math.random()-.5)*.1}),i*60)}
+function streamers(){for(let i=0;i<70;i++)setTimeout(()=>emit({x:Math.random()*W,y:-30,vx:(Math.random()-.5)*2,vy:Math.random()*2+2,g:.01,l:420,s:Math.random()*4+5,c:pick(COL),t:6,rot:Math.random()*6,vr:(Math.random()-.5)*.1}),i*40)}
 addEventListener('resize',size);size();requestAnimationFrame(loop);
 
 /* ---- parallax + cursor ---- */
@@ -360,7 +395,7 @@ addEventListener('load',()=>setTimeout(()=>$('#loader').classList.add('off'),900
 setTimeout(()=>$('#loader').classList.add('off'),3000);
 $('#openBtn').onclick=()=>{if(wasLocked)return;
   if(store.get('music')!=='0')play();
-  confetti();$('#opening').classList.add('gone');document.body.classList.remove('locked');document.body.classList.add('ready');
+  starburst();$('#opening').classList.add('gone');document.body.classList.remove('locked');document.body.classList.add('ready');
   scrollTo(0,0);heroIn();setTimeout(()=>$('#opening').style.display='none',1500)};
 
 /* ---- hero ---- */
@@ -400,7 +435,7 @@ let tt;function toast(m,ms=2600){const t=$('#toast');t.textContent=m;t.classList
  for(let i=0;i<first;i++)h+='<span></span>';
  for(let d=1;d<=31;d++)h+=d===25?'<span class="bd" role="button" tabindex="0" id="bd25">25</span>':`<span>${d}</span>`;
  $('#calGrid').innerHTML=h;$('#calTitle').textContent='Mei '+y;
- const b=$('#bd25');b.onclick=()=>{mark('cal');confetti();fireworks(3);toast('Nah ini dia! 25 Mei, catat jangan lupa 🎂😜')};b.onkeydown=e=>{if(e.key==='Enter')b.click()}})();
+ const b=$('#bd25');b.onclick=()=>{mark('cal');balloons();toast('Nah ini dia! 25 Mei, catat jangan lupa 🎂😜')};b.onkeydown=e=>{if(e.key==='Enter')b.click()}})();
 
 /* ---- pengingat tombol yang belum dipencet ---- */
 const done={},LBL={cal:'Tanggal 25 di kalender',sur:'Tombol “Click For A Surprise”',cake:'Tombol tiup lilin'},
@@ -411,7 +446,7 @@ TG={cal:()=>$('#bd25'),sur:()=>$('#surBtn'),cake:()=>$('#blow')};
 function mark(k){done[k]=true;const el=TG[k]();el&&el.classList.remove('nudge')}
 function nudge(k){const el=TG[k]();el&&el.classList.add('nudge')}
 
-function showTime(){$('#tpopMsg').textContent=CONFIG.special;$('#tpop').classList.add('on');confetti();fireworks(5)}
+function showTime(){$('#tpopMsg').textContent=CONFIG.special;$('#tpop').classList.add('on');heartRain(70);fireworks(4)}
 $('#tpopGo').onclick=()=>{$('#tpop').classList.remove('on')};
 $('#tpop').onclick=e=>{if(e.target.id==='tpop')$('#tpop').classList.remove('on')};
 let forceAgain=false;
@@ -420,6 +455,15 @@ function showPop(miss){$('#popList').innerHTML=miss.map(k=>`<li>${LBL[k]}</li>`)
  $('#popBack').onclick=()=>{$('#pop').classList.remove('on');miss.forEach(nudge);$(GO[miss[0]]).scrollIntoView({behavior:'smooth'})};
  $('#popGo').onclick=()=>{$('#pop').classList.remove('on');forceAgain=true;$('#again').click()};
  $('#pop').onclick=e=>{if(e.target.id==='pop')$('#pop').classList.remove('on')}}
+
+/* ---- video joget ---- */
+(function(){const v=$('#vp'),box=$('#vid');let resume=false;
+ function load(src){box.classList.remove('ok');if(!src)return;v.onloadedmetadata=()=>box.classList.add('ok');v.onerror=()=>box.classList.remove('ok');v.src=src;v.load()}
+ load(CONFIG.video);
+ v.onplay=()=>{if(playing){resume=true;pause()}};
+ const back=()=>{if(resume){resume=false;play()}};v.onpause=back;v.onended=back;
+ $('#pickVid').onclick=()=>$('#vfile').click();
+ $('#vfile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(v.dataset.u)URL.revokeObjectURL(v.dataset.u);const u=URL.createObjectURL(f);v.dataset.u=u;load(u)}})();
 
 /* ---- typing ---- */
 let typedDone=false;
@@ -458,12 +502,12 @@ $('#surBtn').onclick=()=>{mark('sur');confetti();fireworks(7);const s=$('#secret
 
 /* ---- cake ---- */
 $('#blow').onclick=()=>{mark('cake');const svg=$('#cakeSvg');if(svg.classList.contains('out'))return;svg.classList.add('out');$('#blow').textContent='Jangan lupa make a wish ✨';
-  setTimeout(()=>{confetti();fireworks(5);typeText($('#wish'),CONFIG.wish,55)},700)};
+  setTimeout(()=>{glitter();petals();typeText($('#wish'),CONFIG.wish,55)},700)};
 
 /* ---- final / restart ---- */
 $('#again').onclick=()=>{const miss=Object.keys(LBL).filter(k=>!done[k]);if(miss.length&&!forceAgain){showPop(miss);return}forceAgain=false;resetMarks();$('#cakeSvg').classList.remove('out');$('#blow').textContent='Blow The Candles';$('#wish').textContent='';$('#secret').classList.remove('in');
   typedDone=false;$('#typed').textContent='';$$('.rv').forEach(e=>{if(!e.closest('#hero')&&!e.classList.contains('tile'))e.classList.remove('in')});
-  scrollTo({top:0,behavior:'smooth'});heroIn();setTimeout(confetti,600)};
+  scrollTo({top:0,behavior:'smooth'});heroIn();setTimeout(()=>heartRain(30),600)};
 
 /* ---- scroll reveal + nav highlight ---- */
 $('#closing').textContent=CONFIG.closing;
@@ -477,7 +521,7 @@ $$('.rv,#typed').forEach(e=>io.observe(e));
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
   $$('nav a').forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+e.target.id));
   if(e.target.id==='message')typedDone||(typedDone=true,typeText($('#typed'),CONFIG.message,40));
-  if(e.target.id==='final'){fireworks(4)}}}),{threshold:.55});
+  if(e.target.id==='final'){streamers()}}}),{threshold:.55});
 $$('section').forEach(s=>so.observe(s));
 </script>
 </body>
